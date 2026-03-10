@@ -7,7 +7,7 @@ import {
   Lightbulb, Megaphone, Send, Search, Globe,
   BookOpen, Palette, Star, TrendingUp, ShoppingCart,
   UserCheck, Package, DollarSign, Shield,
-  Brain, MessageSquare
+  Brain, MessageSquare, Store, Boxes, ClipboardList, Wallet, PieChart
 } from "lucide-react";
 
 const menusByWorld = {
