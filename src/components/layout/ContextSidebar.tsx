@@ -7,7 +7,7 @@ import {
   Lightbulb, Megaphone, Send, Search, Globe,
   BookOpen, Palette, Star, TrendingUp, ShoppingCart,
   UserCheck, Package, DollarSign, Shield,
-  Brain, MessageSquare
+  Brain, MessageSquare, Store, Boxes, ClipboardList, Wallet, PieChart
 } from "lucide-react";
 
 const menusByWorld = {
@@ -40,6 +40,18 @@ const menusByWorld = {
       { label: "Future Vision", icon: Star, path: "/kids/future" },
       { label: "Progress", icon: TrendingUp, path: "/kids/progress" },
       { label: "Book Store", icon: ShoppingCart, path: "/kids/store" },
+    ],
+  },
+  seller: {
+    title: "Seller Hub",
+    items: [
+      { label: "Dashboard", icon: Store, path: "/seller" },
+      { label: "Profile", icon: UserCheck, path: "/seller/profile" },
+      { label: "Products", icon: Package, path: "/seller/products" },
+      { label: "Inventory", icon: Boxes, path: "/seller/inventory" },
+      { label: "Orders", icon: ClipboardList, path: "/seller/orders" },
+      { label: "Earnings", icon: Wallet, path: "/seller/earnings" },
+      { label: "Analytics", icon: PieChart, path: "/seller/analytics" },
     ],
   },
   admin: {

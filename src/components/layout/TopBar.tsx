@@ -5,6 +5,7 @@ const worldTitles: Record<string, string> = {
   home: "ASK Business Manager",
   business: "Business Tools",
   entrepreneur: "Entrepreneur OS",
+  seller: "Seller Hub",
   kids: "Anime Wonderlands",
   admin: "Admin Panel",
 };
