@@ -1,105 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    /* === Base Palette (Zinc) === */
+    --background: 240 5% 96%;          /* Zinc 100 #F4F4F5 */
+    --foreground: 240 6% 16%;          /* Zinc 800 #27272A */
+    --card: 0 0% 100%;                 /* White */
+    --card-foreground: 240 6% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 6% 16%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* === Accent: Indigo 600 (Business/Entrepreneur) === */
+    --primary: 239 84% 67%;            /* Indigo 600 #4F46E5 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 16%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;    /* Zinc 500 #71717A */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 16%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 240 6% 90%;              /* Zinc 200 */
+    --input: 240 6% 90%;
+    --ring: 239 84% 67%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* === Kids Zone Accent: Rose 500 === */
+    --rose: 347 77% 60%;               /* #F43F5E */
+    --rose-foreground: 0 0% 100%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* === Admin Accent: Slate 500 === */
+    --slate-accent: 215 16% 47%;       /* #64748B */
+    --slate-accent-foreground: 0 0% 100%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* === Sidebar === */
+    --sidebar-background: 240 6% 16%;  /* Zinc 800 dark sidebar */
+    --sidebar-foreground: 240 5% 84%;
+    --sidebar-primary: 239 84% 67%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 22%;
+    --sidebar-accent-foreground: 240 5% 96%;
+    --sidebar-border: 240 4% 26%;
+    --sidebar-ring: 239 84% 67%;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    /* === Typography === */
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Source Sans 3', sans-serif;
+    --font-kids: 'M PLUS Rounded 1c', sans-serif;
 
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* === Shadows === */
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+    --shadow-elevated: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --background: 240 6% 10%;          /* Zinc 900 */
+    --foreground: 240 5% 84%;          /* Zinc 200 */
+    --card: 240 6% 14%;
+    --card-foreground: 240 5% 84%;
+    --popover: 240 6% 14%;
+    --popover-foreground: 240 5% 84%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 18%;
+    --secondary-foreground: 240 5% 84%;
+    --muted: 240 4% 18%;
+    --muted-foreground: 240 4% 56%;
+    --accent: 240 4% 18%;
+    --accent-foreground: 240 5% 84%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 4% 22%;
+    --input: 240 4% 22%;
+    --ring: 239 84% 67%;
+    --sidebar-background: 240 6% 8%;
+    --sidebar-foreground: 240 5% 84%;
+    --sidebar-primary: 239 84% 67%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 240 5% 84%;
+    --sidebar-border: 240 4% 18%;
+    --sidebar-ring: 239 84% 67%;
   }
-}
 
-@layer base {
+  /* Kids world overrides */
+  .world-kids {
+    --primary: 347 77% 60%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 347 77% 60%;
+    --sidebar-primary: 347 77% 60%;
+    --sidebar-ring: 347 77% 60%;
+    --radius: 1rem;
+  }
+
   * {
     @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  .world-kids h1, .world-kids h2, .world-kids h3,
+  .world-kids h4, .world-kids h5, .world-kids h6,
+  .world-kids body, .world-kids p, .world-kids span,
+  .world-kids button, .world-kids input, .world-kids label {
+    font-family: var(--font-kids);
   }
 }
