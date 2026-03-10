@@ -1,4 +1,4 @@
-import { Home, Briefcase, Rocket, Sparkles, BookOpen, ShoppingCart, Users, Settings, LayoutDashboard } from "lucide-react";
+import { Home, Briefcase, Rocket, Sparkles, Store, Settings, LayoutDashboard } from "lucide-react";
 import { useWorld, World } from "@/contexts/WorldContext";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,7 @@ const worlds = [
   { id: "home" as World, icon: Home, label: "Home", path: "/" },
   { id: "business" as World, icon: Briefcase, label: "Business", path: "/business" },
   { id: "entrepreneur" as World, icon: Rocket, label: "Entrepreneur", path: "/entrepreneur" },
+  { id: "seller" as World, icon: Store, label: "Seller Hub", path: "/seller" },
   { id: "kids" as World, icon: Sparkles, label: "Kids Zone", path: "/kids" },
   { id: "admin" as World, icon: Settings, label: "Admin", path: "/admin" },
 ];

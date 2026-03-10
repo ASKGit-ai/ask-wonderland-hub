@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
-export type World = "business" | "entrepreneur" | "kids" | "admin" | "home";
+export type World = "business" | "entrepreneur" | "kids" | "admin" | "seller" | "home";
 
 interface WorldContextType {
   world: World;
