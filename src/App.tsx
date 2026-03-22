@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { WorldProvider } from "@/contexts/WorldContext";
 import { AppLayout } from "@/components/layout/AppLayout";
+import LandingPage from "./pages/LandingPage";
+import Auth from "./pages/Auth";
 import HomePage from "./pages/HomePage";
 import BusinessAppointments from "./pages/business/Appointments";
 import CRM from "./pages/business/CRM";
@@ -33,28 +35,32 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <WorldProvider>
-          <AppLayout>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/business" element={<BusinessAppointments />} />
-              <Route path="/business/crm" element={<CRM />} />
-              <Route path="/business/billing" element={<Billing />} />
-              <Route path="/business/analytics" element={<BusinessAnalytics />} />
-              <Route path="/entrepreneur" element={<IdeaValidator />} />
-              <Route path="/entrepreneur/marketing" element={<MarketingGenerator />} />
-              <Route path="/kids" element={<KidsLibrary />} />
-              <Route path="/kids/stories" element={<StoryGenerator />} />
-              <Route path="/kids/future" element={<FutureVision />} />
-              <Route path="/seller" element={<SellerDashboard />} />
-              <Route path="/seller/profile" element={<SellerProfile />} />
-              <Route path="/seller/products" element={<Products />} />
-              <Route path="/seller/inventory" element={<Inventory />} />
-              <Route path="/seller/orders" element={<Orders />} />
-              <Route path="/seller/earnings" element={<Earnings />} />
-              <Route path="/seller/analytics" element={<SalesAnalytics />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </AppLayout>
+          <Routes>
+            {/* Public pages without sidebar */}
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<Auth mode="login" />} />
+            <Route path="/signup" element={<Auth mode="signup" />} />
+
+            {/* App pages with sidebar layout */}
+            <Route path="/home" element={<AppLayout><HomePage /></AppLayout>} />
+            <Route path="/business" element={<AppLayout><BusinessAppointments /></AppLayout>} />
+            <Route path="/business/crm" element={<AppLayout><CRM /></AppLayout>} />
+            <Route path="/business/billing" element={<AppLayout><Billing /></AppLayout>} />
+            <Route path="/business/analytics" element={<AppLayout><BusinessAnalytics /></AppLayout>} />
+            <Route path="/entrepreneur" element={<AppLayout><IdeaValidator /></AppLayout>} />
+            <Route path="/entrepreneur/marketing" element={<AppLayout><MarketingGenerator /></AppLayout>} />
+            <Route path="/kids" element={<AppLayout><KidsLibrary /></AppLayout>} />
+            <Route path="/kids/stories" element={<AppLayout><StoryGenerator /></AppLayout>} />
+            <Route path="/kids/future" element={<AppLayout><FutureVision /></AppLayout>} />
+            <Route path="/seller" element={<AppLayout><SellerDashboard /></AppLayout>} />
+            <Route path="/seller/profile" element={<AppLayout><SellerProfile /></AppLayout>} />
+            <Route path="/seller/products" element={<AppLayout><Products /></AppLayout>} />
+            <Route path="/seller/inventory" element={<AppLayout><Inventory /></AppLayout>} />
+            <Route path="/seller/orders" element={<AppLayout><Orders /></AppLayout>} />
+            <Route path="/seller/earnings" element={<AppLayout><Earnings /></AppLayout>} />
+            <Route path="/seller/analytics" element={<AppLayout><SalesAnalytics /></AppLayout>} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </WorldProvider>
       </BrowserRouter>
     </TooltipProvider>
