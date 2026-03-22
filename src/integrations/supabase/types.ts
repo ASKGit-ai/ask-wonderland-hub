@@ -14,6 +14,164 @@ export type Database = {
   }
   public: {
     Tables: {
+      company_profiles: {
+        Row: {
+          address: string | null
+          bank_account: string | null
+          bank_ifsc: string | null
+          bank_name: string | null
+          city: string | null
+          company_name: string
+          created_at: string
+          email: string | null
+          gst_number: string | null
+          id: string
+          logo_url: string | null
+          phone: string | null
+          pincode: string | null
+          signature_url: string | null
+          state: string | null
+          terms_and_conditions: string | null
+          theme_color: string | null
+          updated_at: string
+          upi_id: string | null
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          address?: string | null
+          bank_account?: string | null
+          bank_ifsc?: string | null
+          bank_name?: string | null
+          city?: string | null
+          company_name: string
+          created_at?: string
+          email?: string | null
+          gst_number?: string | null
+          id?: string
+          logo_url?: string | null
+          phone?: string | null
+          pincode?: string | null
+          signature_url?: string | null
+          state?: string | null
+          terms_and_conditions?: string | null
+          theme_color?: string | null
+          updated_at?: string
+          upi_id?: string | null
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          address?: string | null
+          bank_account?: string | null
+          bank_ifsc?: string | null
+          bank_name?: string | null
+          city?: string | null
+          company_name?: string
+          created_at?: string
+          email?: string | null
+          gst_number?: string | null
+          id?: string
+          logo_url?: string | null
+          phone?: string | null
+          pincode?: string | null
+          signature_url?: string | null
+          state?: string | null
+          terms_and_conditions?: string | null
+          theme_color?: string | null
+          updated_at?: string
+          upi_id?: string | null
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      invoices: {
+        Row: {
+          company_profile_id: string | null
+          created_at: string
+          customer_address: string | null
+          customer_email: string | null
+          customer_gst: string | null
+          customer_name: string
+          customer_phone: string | null
+          discount: number | null
+          due_date: string | null
+          gst_amount: number
+          gst_rate: number | null
+          id: string
+          invoice_date: string
+          invoice_number: string
+          items: Json
+          notes: string | null
+          paid_at: string | null
+          payment_method: string | null
+          status: string
+          subtotal: number
+          total: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          company_profile_id?: string | null
+          created_at?: string
+          customer_address?: string | null
+          customer_email?: string | null
+          customer_gst?: string | null
+          customer_name: string
+          customer_phone?: string | null
+          discount?: number | null
+          due_date?: string | null
+          gst_amount?: number
+          gst_rate?: number | null
+          id?: string
+          invoice_date?: string
+          invoice_number?: string
+          items?: Json
+          notes?: string | null
+          paid_at?: string | null
+          payment_method?: string | null
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          company_profile_id?: string | null
+          created_at?: string
+          customer_address?: string | null
+          customer_email?: string | null
+          customer_gst?: string | null
+          customer_name?: string
+          customer_phone?: string | null
+          discount?: number | null
+          due_date?: string | null
+          gst_amount?: number
+          gst_rate?: number | null
+          id?: string
+          invoice_date?: string
+          invoice_number?: string
+          items?: Json
+          notes?: string | null
+          paid_at?: string | null
+          payment_method?: string | null
+          status?: string
+          subtotal?: number
+          total?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_company_profile_id_fkey"
+            columns: ["company_profile_id"]
+            isOneToOne: false
+            referencedRelation: "company_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           created_at: string
