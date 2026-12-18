@@ -494,6 +494,64 @@ export type Database = {
           },
         ]
       }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      razorpay_plan_bindings: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          id: string
+          mode: string
+          plan_id: string
+          razorpay_plan_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          id?: string
+          mode: string
+          plan_id: string
+          razorpay_plan_id: string
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          id?: string
+          mode?: string
+          plan_id?: string
+          razorpay_plan_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "razorpay_plan_bindings_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       seller_profiles: {
         Row: {
           bank_account_details: string | null
@@ -549,6 +607,43 @@ export type Database = {
         }
         Relationships: []
       }
+      subscription_plans: {
+        Row: {
+          amount_inr: number
+          billing_interval: string
+          code: string
+          created_at: string
+          features: NonNullable<Json>
+          id: string
+          is_active: boolean
+          name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_inr: number
+          billing_interval?: string
+          code: string
+          created_at?: string
+          features?: NonNullable<Json>
+          id?: string
+          is_active?: boolean
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          amount_inr?: number
+          billing_interval?: string
+          code?: string
+          created_at?: string
+          features?: NonNullable<Json>
+          id?: string
+          is_active?: boolean
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -567,6 +662,61 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      user_subscriptions: {
+        Row: {
+          cancel_at_cycle_end: boolean
+          created_at: string
+          current_end: string | null
+          id: string
+          plan_binding_id: string
+          plan_id: string
+          razorpay_subscription_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_cycle_end?: boolean
+          created_at?: string
+          current_end?: string | null
+          id?: string
+          plan_binding_id: string
+          plan_id: string
+          razorpay_subscription_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_cycle_end?: boolean
+          created_at?: string
+          current_end?: string | null
+          id?: string
+          plan_binding_id?: string
+          plan_id?: string
+          razorpay_subscription_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_subscriptions_plan_binding_id_fkey"
+            columns: ["plan_binding_id"]
+            isOneToOne: false
+            referencedRelation: "razorpay_plan_bindings"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
