@@ -96,6 +96,7 @@ export type Database = {
           customer_gst: string | null
           customer_name: string
           customer_phone: string | null
+          customer_state: string | null
           discount: number | null
           due_date: string | null
           gst_amount: number
@@ -122,6 +123,7 @@ export type Database = {
           customer_gst?: string | null
           customer_name: string
           customer_phone?: string | null
+          customer_state?: string | null
           discount?: number | null
           due_date?: string | null
           gst_amount?: number
@@ -147,6 +149,7 @@ export type Database = {
           customer_gst?: string | null
           customer_name?: string
           customer_phone?: string | null
+          customer_state?: string | null
           discount?: number | null
           due_date?: string | null
           gst_amount?: number
